@@ -10,7 +10,7 @@ time_lowerbound = float(input("Choose a lower bound for how often a sound could 
 time_upperbound = float(input("Upper bound?: "))
 
 while True:
-    time.sleep(random.randint(time_lowerbound, time_upperbound))
+    time.sleep(random.uniform(time_lowerbound, time_upperbound))
     chosen_sound = os.path.join(folder, random.choice(sounds))
     print(f"Playing {chosen_sound}")
     playsound(chosen_sound)
