@@ -2,7 +2,7 @@
 Ready for the holiday spirit? It's tiiiiIIIIIMMMEeeee! Get in the mood with soundbites of your favorite Christmas artist.
 
 ### Installation
-After cloning the repository, install the required dependencies:
+After cloning the repository or downloading the latest relase, navigate to the project directory and install the required dependencies:
 ```bash
 python3 -m pip install -r requirements.txt
 ```
