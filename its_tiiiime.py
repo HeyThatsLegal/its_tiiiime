@@ -1,29 +1,39 @@
 import os
-import sys
 import time
 import random
+import argparse
 from playsound3 import playsound
 
-args = sys.argv[1:]
+parser = argparse.ArgumentParser(
+    description = "Randomly play .mp3 soundbites at random intervals in seconds (default soundbites from: Mariah Carey 'All I Want For Christmas Is You')"
+)
 
-if '-h' in args or '--help' in args:
-    print("Usage: python3 its_tiiiime.py [-h] [-v]")
-    print("Options:")
-    print('  -h, --help   Show this help message and exit')
-    print('  -q  --quiet  quiet mode (does not show "Playing [file]" output in terminal)')
-    print('flags must be space-separated')
-    sys.exit(0)
+parser.add_argument("-q", "--quiet", action="store_true", help="Supress sound playback output in terminal")
+parser.add_argument("--min", type=float, help="Minimum delay between soundbites in seconds")
+parser.add_argument("--max", type=float, help="Maximum delay between soundbites in in seconds")
+parser.add_argument("-d", "--dir", type=str, default="./source", help="Use a custom .mp3 soundbite directory (default: %(default)s)")
 
-folder = "./source"
+args = parser.parse_args()
+
+folder = args.dir
 sounds = [f for f in os.listdir(folder) if f.endswith((".mp3"))]
 
-time_lowerbound = float(input("Choose a lower bound for how often a sound could play (in seconds): "))
-time_upperbound = float(input("Upper bound?: "))
+time_lowerbound = args.min
+time_upperbound = args.max
 
-print("Script running...")
-while True:
-    time.sleep(random.uniform(time_lowerbound, time_upperbound))
-    chosen_sound = os.path.join(folder, random.choice(sounds))
-    if not ('-q' in args or '--quiet' in args):
-        print(f"Playing {chosen_sound}")
-    playsound(chosen_sound)
+if time_lowerbound is None:
+    time_lowerbound = float(input("Lower bound (seconds): "))
+
+if time_upperbound is None:
+    time_upperbound = float(input("Upper bound (seconds): "))
+
+print(f"Playing from {folder}. Press Ctrl+C to quit.")
+try:
+    while True:
+        time.sleep(random.uniform(time_lowerbound, time_upperbound))
+        chosen_sound = os.path.join(folder, random.choice(sounds))
+        if not args.quiet:
+            print(f"Playing {chosen_sound}")
+        playsound(chosen_sound)
+except KeyboardInterrupt:
+    print("\nExiting...")
