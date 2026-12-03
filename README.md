@@ -25,7 +25,7 @@ Enter your desired minimum and maximum delays in seconds. Press Ctrl+C to quit.
 
 Example:
 ```bash
-python3 its_tiiiime.py --min 10 --max 180 -q -d "./custom_sounds"
+python3 its_tiiiime.py --min 10 --max 180 -q -d "./path_to_custom_sounds"
 ```
 All arguments are optional and can be used independently.
 
