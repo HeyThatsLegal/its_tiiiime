@@ -2,6 +2,7 @@ import os
 import time
 import random
 import argparse
+
 from playsound3 import playsound
 
 parser = argparse.ArgumentParser(
@@ -27,7 +28,7 @@ if time_lowerbound is None:
 if time_upperbound is None:
     time_upperbound = float(input("Upper bound (seconds): "))
 
-print(f"Playing from {folder}. Press Ctrl+C to quit.")
+print(f"Playing from directory `{folder}` with min delay {time_lowerbound} secs and max delay {time_upperbound} secs. Press Ctrl+C to quit.")
 try:
     while True:
         time.sleep(random.uniform(time_lowerbound, time_upperbound))
